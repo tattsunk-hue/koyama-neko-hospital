@@ -583,7 +583,7 @@ h2 em { white-space: nowrap; }
 }
 
 .header-reservation { color: #d88763; }
-.header-reservation:hover { color: #fff; background: #d88763; }
+.header-reservation:hover { color: #fff; background: #d88763; transform: none; }
 .reservation-label i { border-color: currentColor; }
 .reservation-mini-list .reservation-mini-item {
   display: grid;
@@ -612,4 +612,27 @@ h2 em { white-space: nowrap; }
   .header-reservation:hover { color: var(--terra); background: transparent; }
   .reservation-mini-list .reservation-mini-item { min-width: 35px; }
   .reservation-mini-list .reservation-mini-item i { font-size: 18px; }
+}
+
+/* Tablet: keep the reservation copy readable before the compact mobile layout. */
+@media (max-width: 1100px) and (min-width: 821px) {
+  .contact-section { text-align: center; }
+  .contact-inner {
+    display: grid;
+    width: min(760px, calc(100% - 80px));
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 14px;
+  }
+  .contact-section .section-kicker { margin: 0; }
+  .contact-section h2 { white-space: nowrap; }
+  .contact-section > .contact-inner > p:not(.section-kicker) {
+    max-width: 520px;
+    margin: 0;
+  }
+  .contact-actions {
+    width: 100%;
+    justify-content: center;
+    margin: 18px 0 0;
+  }
 }
