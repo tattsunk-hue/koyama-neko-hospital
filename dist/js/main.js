@@ -3,6 +3,10 @@ const menuToggle = document.querySelector(".menu-toggle");
 const globalNav = document.querySelector("#global-nav");
 const backToTop = document.querySelector(".back-to-top");
 const demoToast = document.querySelector(".demo-toast");
+const heroSlides = [...document.querySelectorAll(".hero-slide")];
+const heroDots = [...document.querySelectorAll("[data-hero-slide]")];
+const heroImage = document.querySelector(".hero-image");
+let heroIndex = 0;
 
 const updateScrollState = () => {
   const isScrolled = window.scrollY > 24;
@@ -33,6 +37,29 @@ globalNav?.querySelectorAll("a").forEach((link) => link.addEventListener("click"
 window.addEventListener("resize", () => {
   if (window.innerWidth > 820) closeMenu();
 });
+
+const showHeroSlide = (nextIndex) => {
+  if (!heroSlides.length) return;
+  heroIndex = (nextIndex + heroSlides.length) % heroSlides.length;
+  heroSlides.forEach((slide, index) => slide.classList.toggle("is-active", index === heroIndex));
+  heroDots.forEach((dot, index) => {
+    dot.classList.toggle("is-active", index === heroIndex);
+    dot.setAttribute("aria-current", index === heroIndex ? "true" : "false");
+  });
+};
+
+document.querySelector("[data-hero-prev]")?.addEventListener("click", () => showHeroSlide(heroIndex - 1));
+document.querySelector("[data-hero-next]")?.addEventListener("click", () => showHeroSlide(heroIndex + 1));
+heroDots.forEach((dot) => {
+  dot.addEventListener("click", () => showHeroSlide(Number(dot.dataset.heroSlide)));
+});
+if (heroSlides.length > 1) {
+  window.setInterval(() => {
+    if (!document.hidden && !heroImage?.classList.contains("is-paused")) showHeroSlide(heroIndex + 1);
+  }, 6500);
+}
+heroImage?.addEventListener("mouseenter", () => heroImage.classList.add("is-paused"));
+heroImage?.addEventListener("mouseleave", () => heroImage.classList.remove("is-paused"));
 
 document.querySelectorAll(".faq-question").forEach((question) => {
   question.addEventListener("click", () => {
