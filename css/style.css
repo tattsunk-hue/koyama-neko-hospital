@@ -614,6 +614,23 @@ h2 em { white-space: nowrap; }
   .reservation-mini-list .reservation-mini-item i { font-size: 18px; }
 }
 
+/* Mobile: fit the full hours table inside the viewport without page overflow. */
+@media (max-width: 560px) {
+  .hours-table-wrap { overflow-x: hidden; }
+  .hours-table {
+    width: 100%;
+    min-width: 0;
+    table-layout: fixed;
+    font-size: clamp(8px, 2.5vw, 10px);
+  }
+  .hours-table th,
+  .hours-table td { padding: 10px 1px; }
+  .hours-table th:first-child { width: 30%; }
+  .hours-table thead th { white-space: nowrap; }
+  .hours-table tbody th { font-size: clamp(8px, 2.6vw, 10px); }
+  .hours-table td { font-size: clamp(15px, 4.2vw, 18px); }
+}
+
 /* Tablet: keep the reservation copy readable before the compact mobile layout. */
 @media (max-width: 1100px) and (min-width: 821px) {
   .contact-section { text-align: center; }
